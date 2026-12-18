@@ -1,8 +1,20 @@
 # FromSight 图片工具
 配合[手机与电脑双向传图](https://fromsight.com/huchuan)，用于电商商品图压缩、缩放、转格式和临时分享。仅本仓库工具开源。
 
+## 五张照片试一次双向互传
+
+[下载 Flow 1.0.3 中文版](https://fromsight.com/cn?utm_source=github&utm_campaign=flow103) · [iPhone 与安卓互传教程](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow103) · [本机图床 Skill](skills/fromsight-local-vault/SKILL.md)
+
+先选三张包的照片，点「下一件商品」，再选两张鞋的照片。发到 Windows，复核分组，按两个 SKU 归档。用下方命令导出 WebP 副本，拖回 Flow，手机扫码就能收图。iPhone 用 Safari 收发，免装应用。
+
+局域网互传免费测试，免注册。请使用可信网络和非敏感样图，传输未加密。电脑图库需选择非 C 盘，每七天联网验证。Windows 程序未签名，安卓为测试签名。
+
 安装 Node.js 22.12 或更高版本。在项目目录运行 npm ci，再执行 `node flow.mjs local 输入.png 输出.webp 1600`。本地处理无需账号，不上传图片，不覆盖已有文件。
 
 Agent 可读 [Skill](skills/fromsight-images/SKILL.md) 和 [OpenAPI](https://fromsight.com/openapi.json)。云端调用需先在[邀请测试页](https://fromsight.com/cloud?lang=cn)激活账号并生成密钥，通过安全环境变量 FROMSIGHT_TOKEN 提供，勿发到聊天。密钥有效期 30 天，可查看和撤销本账号链接。
 
 经授权后，optimize 仅上传处理，host 会生成任何持有链接者可访问的 24 小时公开图片，请勿用于长期商品刊登。list 列出链接，revoke 按 ID 撤销。详见[命令示例](README.md)。每人 200 MB，单图最多 8 MB、3200 万像素，每人每天最多 50 次，全站共享 150 次，按 UTC 重置。
+## Agent 调用本机图床
+
+在 Windows 打开 Flow 的本机图床，用环境变量 FLOW_LOCAL_TOKEN 设置独立账户密钥。运行 `node vault.mjs list` 检查权限，经授权后用 `node vault.mjs host input.png` 生成仅本机可用的链接。遇到限流或预算上限应停止。不要把本机密钥发送到云端。云端公开链接另有每条 1,000 次读取或 1 GB 上限。
+

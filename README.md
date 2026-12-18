@@ -3,6 +3,14 @@
 
 Resize product photos, convert JPEG, PNG and WebP files locally, or share temporary review links from scripts and AI agents. This independent MIT toolkit accompanies [FromSight Flow](https://fromsight.com/transfer), which transfers photos both ways between Windows and phones (Android or iPhone using a browser QR code) and helps group seller photos by item. The desktop and mobile applications are separate.
 
+## Phone → PC → phone
+
+[Get Flow 1.0.3 for Windows and Android](https://fromsight.com/start?utm_source=github&utm_campaign=flow103) · [iPhone QR guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow103) · [Local Vault skill](skills/fromsight-local-vault/SKILL.md)
+
+Try five sample shots. Pick three photos of a bag, tap **Next Item**, then pick two photos of shoes. Check the boundaries on Windows and archive as BAG-101 and SHOE-102. Make a WebP copy with the command below. Drop it into Flow and scan the QR code to get it back onto your phone. iPhone uses Safari in both directions without an app.
+
+Local transfers are unencrypted. Use a trusted private network and non-sensitive images. The free Windows beta needs a library outside C: and an online access check every seven days. No account or card for local transfer. Windows is unsigned and Android is test-signed.
+
 ## Start locally
 Use Node.js 22.12+ and npm. From the checkout run
 
@@ -25,5 +33,9 @@ node flow.mjs revoke IMAGE_ID
 
 Optimize sends bytes to the service without creating a public URL. Host publishes a resized JPEG by default. Anyone with the link can read it for 24 hours or until revoked. Do not use for permanent eBay listings. Revocation cannot remove downloaded copies. Get explicit permission before uploading. Do not share credentials with an agent in chat.
 
-Cloud beta limits are 20 invited accounts worldwide, 200 MB each, 8 MB and 32 MP per input. Hosting and optimization share 50 calls per user and 150 across all accounts per UTC day. Avoid automatic retries. See [Agent tools](https://fromsight.com/agents) and [privacy](https://fromsight.com/privacy).
+Public links also have rate limits and stop at 1,000 reads or 1 GB per link. Cloud beta limits are 20 invited accounts worldwide, 200 MB each, 8 MB and 32 MP per input. Hosting and optimization share 50 calls per user and 150 across all accounts per UTC day. Avoid automatic retries. See [Agent tools](https://fromsight.com/agents) and [privacy](https://fromsight.com/privacy).
+
+## Use an agent with a local vault
+
+Open Vault in Flow on Windows. Give the agent a dedicated account key via the FLOW_LOCAL_TOKEN environment variable. Use `node vault.mjs list` to check access. With permission, run `node vault.mjs host input.png` to create a temporary link for this computer. It cannot serve a public product listing. Revoke with `node vault.mjs revoke IMAGE_ID`. Never send the local token to a cloud service. Stop on quota or rate errors.
 
