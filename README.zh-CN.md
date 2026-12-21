@@ -1,9 +1,11 @@
 # FromSight 图片工具
 配合[手机与电脑双向传图](https://fromsight.com/huchuan)，用于电商商品图压缩、缩放、转格式和临时分享。仅本仓库工具开源。
 
-## 不装应用也能在手机和电脑之间传大文件
+## 免安装互传文字、链接和大文件
 
 [打开加密互传网页版](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=flow110) · [中文指南](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow110)
+
+在同一个加密对话里，把手机复制的商品链接发到电脑，再点消息旁的「复制」。送达后显示双勾，断开即清空网页对话。
 
 把手机上的一批商品照传到电脑，用下面的 CLI 压缩，再把成品传回手机。两端打开网页，点选设备或扫码，确认两边数字一致。接收多张图片时网页会请求下载 ZIP。支持目录授权的桌面浏览器还能直接存进 FromSight 文件夹。
 
