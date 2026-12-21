@@ -3,9 +3,11 @@
 
 Resize product photos, convert JPEG, PNG and WebP files locally, or share temporary review links from scripts and AI agents. This independent MIT toolkit accompanies [FromSight Flow](https://fromsight.com/transfer), which transfers photos both ways between Windows and phones (Android or iPhone using a browser QR code) and helps group seller photos by item. The desktop and mobile applications are separate.
 
-## Send files between a phone, PC and Mac without installing an app
+## Send text and files between a phone, PC and Mac without installing an app
 
 [Try encrypted browser transfer](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=flow110) · [Transfer guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow110)
+
+Paste a product link in the encrypted chat and copy it on your other device. Two ticks indicate delivery. The chat clears when the session disconnects.
 
 Try this with a batch of product shots. Open the page on both devices, choose the other device or scan its QR code, then compare the numbers. Send the originals to your laptop, resize them with the CLI below and send the results back in the same session. Multiple files download as a ZIP. Supported desktop browsers can save straight into a folder.
 
