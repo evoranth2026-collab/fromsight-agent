@@ -1,13 +1,21 @@
 # FromSight 图片工具
 配合[手机与电脑双向传图](https://fromsight.com/huchuan)，用于电商商品图压缩、缩放、转格式和临时分享。仅本仓库工具开源。
 
+## 不装应用也能在手机和电脑之间传大文件
+
+[打开加密互传网页版](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=flow110) · [中文指南](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow110)
+
+把手机上的一批商品照传到电脑，用下面的 CLI 压缩，再把成品传回手机。两端打开网页，点选设备或扫码，确认两边数字一致。接收多张图片时网页会请求下载 ZIP。支持目录授权的桌面浏览器还能直接存进 FromSight 文件夹。
+
+传输中断时，用原浏览器重新配对并选择相同文件。续传依赖浏览器本地缓存和可用空间。仅在可信网络使用，附近列表按网络出口匹配，可能包含陌生人。
+
 ## 五张照片试一次双向互传
 
-[下载 Flow 1.0.3 中文版](https://fromsight.com/cn?utm_source=github&utm_campaign=flow103) · [iPhone 与安卓互传教程](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow103) · [本机图床 Skill](skills/fromsight-local-vault/SKILL.md)
+[下载 Flow 1.1.0 中文版](https://fromsight.com/cn?utm_source=github&utm_campaign=flow110) · [iPhone 与安卓互传教程](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow110) · [本机图床 Skill](skills/fromsight-local-vault/SKILL.md)
 
-先选三张包的照片，点「下一件商品」，再选两张鞋的照片。发到 Windows，复核分组，按两个 SKU 归档。用下方命令导出 WebP 副本，拖回 Flow，手机扫码就能收图。iPhone 用 Safari 收发，免装应用。
+先选三张包的照片，点「下一件商品」，再选两张鞋的照片。发到 Windows，复核分组，按两个 SKU 归档。用下方命令导出 WebP 副本，通过网页版把成品传回手机。iPhone 用 Safari 收发，免装应用。
 
-局域网互传免费测试，免注册。请使用可信网络和非敏感样图，传输未加密。电脑图库需选择非 C 盘，每七天联网验证。Windows 程序未签名，安卓为测试签名。
+局域网互传免费测试，免注册。Windows、安卓原生传图请同时更新至 1.1.0，使用 TLS 加密。可选旧版 HTTP 未加密。电脑图库需选择非 C 盘，每七天联网验证。Windows 程序未签名，安卓为测试签名。
 
 安装 Node.js 22.12 或更高版本。在项目目录运行 npm ci，再执行 `node flow.mjs local 输入.png 输出.webp 1600`。本地处理无需账号，不上传图片，不覆盖已有文件。
 
