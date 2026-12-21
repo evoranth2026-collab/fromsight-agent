@@ -3,13 +3,21 @@
 
 Resize product photos, convert JPEG, PNG and WebP files locally, or share temporary review links from scripts and AI agents. This independent MIT toolkit accompanies [FromSight Flow](https://fromsight.com/transfer), which transfers photos both ways between Windows and phones (Android or iPhone using a browser QR code) and helps group seller photos by item. The desktop and mobile applications are separate.
 
+## Send files between a phone, PC and Mac without installing an app
+
+[Try encrypted browser transfer](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=flow110) · [Transfer guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow110)
+
+Try this with a batch of product shots. Open the page on both devices, choose the other device or scan its QR code, then compare the numbers. Send the originals to your laptop, resize them with the CLI below and send the results back in the same session. Multiple files download as a ZIP. Supported desktop browsers can save straight into a folder.
+
+Interrupted? Reconnect in the same browsers and reselect the original files. Resume depends on available browser storage. Nearby suggestions use your network exit IP and may include strangers. Only approve devices you recognize.
+
 ## Phone → PC → phone
 
-[Get Flow 1.0.3 for Windows and Android](https://fromsight.com/start?utm_source=github&utm_campaign=flow103) · [iPhone QR guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow103) · [Local Vault skill](skills/fromsight-local-vault/SKILL.md)
+[Get Flow 1.1.0 for Windows and Android](https://fromsight.com/start?utm_source=github&utm_campaign=flow110) · [iPhone QR guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow110) · [Local Vault skill](skills/fromsight-local-vault/SKILL.md)
 
-Try five sample shots. Pick three photos of a bag, tap **Next Item**, then pick two photos of shoes. Check the boundaries on Windows and archive as BAG-101 and SHOE-102. Make a WebP copy with the command below. Drop it into Flow and scan the QR code to get it back onto your phone. iPhone uses Safari in both directions without an app.
+Try five sample shots. Pick three photos of a bag, tap **Next Item**, then pick two photos of shoes. Check the boundaries on Windows and archive as BAG-101 and SHOE-102. Make a WebP copy with the command below. Use the browser transfer link above to get it back onto your phone. iPhone uses Safari in both directions without an app.
 
-Local transfers are unencrypted. Use a trusted private network and non-sensitive images. The free Windows beta needs a library outside C: and an online access check every seven days. No account or card for local transfer. Windows is unsigned and Android is test-signed.
+Flow 1.1.0 uses TLS for native Android–Windows transfers. Optional legacy HTTP remains unencrypted. Use a trusted private network and non-sensitive images. The free Windows beta needs a library outside C: and an online access check every seven days. No account or card for local transfer. Windows is unsigned and Android is test-signed.
 
 ## Start locally
 Use Node.js 22.12+ and npm. From the checkout run
