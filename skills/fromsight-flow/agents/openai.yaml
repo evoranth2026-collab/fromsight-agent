@@ -1,0 +1,3 @@
+interface:
+  display_name: "FromSight Flow"
+  short_description: "Prepare local image batches for device transfer"

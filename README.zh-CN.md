@@ -1,6 +1,25 @@
 # FromSight 图片工具
 配合[手机与电脑双向传图](https://fromsight.com/huchuan)，用于电商商品图压缩、缩放、转格式和临时分享。仅本仓库工具开源。
 
+## Flow 1.4 · MCP + [Skill](skills/fromsight-flow/SKILL.md)
+
+在本地为选中的静态商品图生成副本。将下方示例中的路径改成绝对路径，只开放专门的图片文件夹。
+
+```sh
+npm ci
+node test.mjs
+```
+
+```json
+{"mcpServers":{"fromsight":{"command":"node","args":["/absolute/fromsight-agent/server.mjs","/absolute/selected-photos"]}}}
+```
+
+`find_duplicates` · `prepare_files` · `compress_images` · `convert_images` · `prepare_transfer`
+
+Node 22.12+。只传文件名。单批 100 张，单张 24 MP / 32 MiB，合计 256 MiB。副本放在新的 Flow- 文件夹中，发送需要本人复核、选择文件并配对。将 skills/fromsight-flow 复制到客户端的技能目录。
+
+[Chrome / Edge 预览扩展](extension) · 在扩展管理页开启开发者模式并加载 extension 目录。右键分享或点击图标截取当前可见区域。受限图片回退为链接。分享内容暂存在浏览器会话，60 秒内领取，请检查敏感信息后再发。
+
 ## Windows、Mac、iPhone、安卓免安装互传
 
 [视频传电脑，链接传回手机 · 创作者实测邀请](docs/browser-transfer.md) · [20 个问题与操作步骤](https://fromsight.com/zh-guides?utm_source=github)

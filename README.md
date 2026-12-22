@@ -1,6 +1,25 @@
 # FromSight Agent
 [中文](README.zh-CN.md) · [Skill](skills/fromsight-images/SKILL.md) · [OpenAPI](https://fromsight.com/openapi.json) · [Web workspace](https://fromsight.com/cloud)
 
+## Flow 1.4 · MCP + [Skill](skills/fromsight-flow/SKILL.md)
+
+Prepare still image copies locally. Replace both paths with absolute paths. Grant access only to a dedicated folder.
+
+```sh
+npm ci
+node test.mjs
+```
+
+```json
+{"mcpServers":{"fromsight":{"command":"node","args":["/absolute/fromsight-agent/server.mjs","/absolute/selected-photos"]}}}
+```
+
+`find_duplicates` · `prepare_files` · `compress_images` · `convert_images` · `prepare_transfer`
+
+Node 22.12+. Pass leaf filenames only. Limit 100 files, 24 MP / 32 MiB each, 256 MiB total. Each batch gets a fresh Flow- folder. Review, select and pair manually to send. Copy skills/fromsight-flow to your client’s skill directory.
+
+[Chrome / Edge preview](extension) · Use Load unpacked in extension developer mode and select extension. Right-click to share or click the icon for a visible screenshot. Restricted images fall back to a link. Staged content uses session storage with a 60-second claim window. Review sensitive data before sending.
+
 Resize product photos, convert JPEG, PNG and WebP files locally, or share temporary review links from scripts and AI agents. This independent MIT toolkit accompanies [FromSight Flow](https://fromsight.com/transfer), which transfers photos both ways between Windows and phones (Android or iPhone using a browser QR code) and helps group seller photos by item. The desktop and mobile applications are separate.
 
 ## Send files between Windows, Mac, iPhone and Android without an app
