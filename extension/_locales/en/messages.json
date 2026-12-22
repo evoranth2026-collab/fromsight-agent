@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "FromSight Flow · Quick Share"
+  },
+  "desc": {
+    "message": "Stage selected text, links, images or a visible screenshot in FromSight. Review before sharing with another device."
+  },
+  "action": {
+    "message": "Capture visible area for review in FromSight"
+  }
+}

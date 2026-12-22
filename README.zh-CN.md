@@ -3,6 +3,8 @@
 
 ## Flow 1.4 · MCP + [Skill](skills/fromsight-flow/SKILL.md)
 
+[下载 1.4.0 MCPB 安装包](https://github.com/evoranth2026-collab/fromsight-agent/releases/tag/v1.4.0) · [MCP 官方目录](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.evoranth2026-collab%2Ffromsight-flow/versions/1.4.0)
+
 在本地为选中的静态商品图生成副本。将下方示例中的路径改成绝对路径，只开放专门的图片文件夹。
 
 ```sh

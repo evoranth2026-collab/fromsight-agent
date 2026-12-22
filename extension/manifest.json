@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "FromSight Flow · Quick Share",
-  "version": "1.4.0",
-  "description": "Send a selection, link, image or screenshot to the FromSight review tray.",
+  "name": "__MSG_name__",
+  "version": "1.4.1",
+  "description": "__MSG_desc__",
   "permissions": [
     "contextMenus",
     "activeTab",
@@ -13,7 +13,13 @@
     "service_worker": "quick.js"
   },
   "action": {
-    "default_title": "FromSight · Share visible screenshot / 分享可见截图"
+    "default_title": "__MSG_action__",
+    "default_icon": {
+      "16": "flow16.png",
+      "32": "flow32.png",
+      "48": "flow48.png",
+      "128": "flow128.png"
+    }
   },
   "content_scripts": [
     {
@@ -28,5 +34,13 @@
   ],
   "host_permissions": [
     "https://fromsight.com/*"
-  ]
+  ],
+  "icons": {
+    "16": "flow16.png",
+    "32": "flow32.png",
+    "48": "flow48.png",
+    "128": "flow128.png"
+  },
+  "default_locale": "en",
+  "homepage_url": "https://fromsight.com/tools"
 }

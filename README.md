@@ -3,6 +3,8 @@
 
 ## Flow 1.4 · MCP + [Skill](skills/fromsight-flow/SKILL.md)
 
+[Download the 1.4.0 MCPB](https://github.com/evoranth2026-collab/fromsight-agent/releases/tag/v1.4.0) · [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.evoranth2026-collab%2Ffromsight-flow/versions/1.4.0)
+
 Prepare still image copies locally. Replace both paths with absolute paths. Grant access only to a dedicated folder.
 
 ```sh

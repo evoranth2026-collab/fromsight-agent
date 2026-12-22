@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "FromSight Flow · 快捷分享"
+  },
+  "desc": {
+    "message": "将选中的文字、链接、图片或当前可见区域的截图放入 FromSight，预览后再发送至其他设备。"
+  },
+  "action": {
+    "message": "截取可见区域并在 FromSight 预览"
+  }
+}
