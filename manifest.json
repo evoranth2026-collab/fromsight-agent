@@ -1,0 +1,63 @@
+{
+  "manifest_version": "0.3",
+  "name": "fromsight-flow",
+  "display_name": "FromSight Flow",
+  "version": "1.4.0",
+  "description": "Make numbered image copies locally. Resize, convert and skip exact duplicates before you share.",
+  "author": {
+    "name": "FromSight",
+    "url": "https://fromsight.com/developers"
+  },
+  "homepage": "https://fromsight.com/developers",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/evoranth2026-collab/fromsight-agent"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server.mjs",
+        "${user_config.photos}"
+      ]
+    }
+  },
+  "user_config": {
+    "photos": {
+      "type": "directory",
+      "title": "Dedicated photo folder",
+      "description": "Only choose a dedicated folder with images you want the assistant to process. New copies are saved in subfolders.",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "win32",
+      "darwin",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.12.0"
+    }
+  },
+  "tools": [
+    {
+      "name": "prepare_files"
+    },
+    {
+      "name": "compress_images"
+    },
+    {
+      "name": "convert_images"
+    },
+    {
+      "name": "find_duplicates"
+    },
+    {
+      "name": "prepare_transfer"
+    }
+  ]
+}

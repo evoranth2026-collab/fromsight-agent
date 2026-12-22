@@ -1,0 +1,60 @@
+name: Publish FromSight Flow MCPB
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/registry.yml']
+    branches: [main]
+permissions: {}
+concurrency: fromsight-mcp-140
+jobs:
+  release:
+    if: github.repository == 'evoranth2026-collab/fromsight-agent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build only when the release does not exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.4.0 >/dev/null 2>&1; then echo 'EXISTS=1' >> "$GITHUB_ENV"; fi
+      - if: env.EXISTS != '1'
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node test.mjs
+          node bundle.mjs
+          mkdir smoke && unzip -q fromsight-flow.mcpb -d smoke
+          cp test.mjs smoke/
+          cd smoke && node test.mjs
+      - if: env.EXISTS != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.4.0 fromsight-flow.mcpb server.json --target "$GITHUB_SHA" --title "FromSight Flow 1.4.0 · Local image tools" --notes "Local stdio MCP server for a dedicated image folder. Node 22.12+. Includes Sharp for Windows and macOS x64/arm64 and glibc Linux x64/arm64. Review prepared copies before sharing. See the README for manual setup and the companion Skill."
+  publish:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify release and publish with GitHub OIDC
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.4.0 --repo "$GITHUB_REPOSITORY" --pattern server.json --pattern fromsight-flow.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  fromsight-flow.mcpb" | sha256sum -c -
+          curl -fsSL --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz -o cli.tgz
+          echo '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821  cli.tgz' | sha256sum -c -
+          tar -xzf cli.tgz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
