@@ -34,7 +34,9 @@ jobs:
           }
           async function section(zh) {
             const url = base+(zh?'/zh-today':'/today')+'?date='+date
-            const page = await (await request(url)).text()
+            const response = await request(url+'&syndicate=github')
+            if(response.status===204) return null
+            const page = await response.text()
             const article = page.split('data-edition="'+date+'-daily">')[1]?.split('</article>')[0]
             if(!article) throw Error('No verified daily edition')
             const plain = x => {
@@ -43,12 +45,14 @@ jobs:
             }
             const title=plain(article.match(/<h2>([^<]+)<\/h2>/)?.[1])
             const tip=plain(article.match(/<p><b>02　<\/b>([^<]+)<\/p>/)?.[1])
-            return '### '+title+'\n\n'+tip+'\n\n['+(zh?'两端打开互传':'Open on both devices')+']('+base+'/drop?lang='+(zh?'zh':'en')+'&utm_source=github&utm_campaign=lab) · ['+(zh?'完整步骤':'Steps')+']('+url+'#daily)'
+            const check=plain(article.match(/<p><b>03　<\/b>([^<]+)<\/p>/)?.[1])
+            return '### '+title+'\n\n'+tip+'\n\n'+check+'\n\n['+(zh?'两端打开互传':'Open on both devices')+']('+base+'/drop?lang='+(zh?'zh':'en')+'&utm_source=github&utm_campaign=lab) · ['+(zh?'完整步骤':'Steps')+']('+url+'#daily)'
           }
           const get = async()=> (await request(api,{headers})).json()
           const current = await get()
           if (current.user.login!=='evoranth2026-collab'||current.state!=='open'||!current.body.startsWith(marker+'\n')||!current.body.includes('\n---\n')) throw Error('Maintainer changed or closed thread')
           const sectionText = await Promise.all([section(false),section(true)])
+          if(sectionText.includes(null)) {console.log('Paused or awaiting verification');process.exit(0)}
           const body = [marker+'\n**FromSight browser transfer lab** · '+date,...sectionText].join('\n\n')+'\n\n'+current.body.slice(current.body.indexOf('\n---\n')+1)
           if(body!==current.body) {
             if((await get()).updated_at!==current.updated_at) throw Error('Concurrent edit')
