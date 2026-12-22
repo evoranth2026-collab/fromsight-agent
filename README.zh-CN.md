@@ -1,9 +1,11 @@
 # FromSight 图片工具
 配合[手机与电脑双向传图](https://fromsight.com/huchuan)，用于电商商品图压缩、缩放、转格式和临时分享。仅本仓库工具开源。
 
-## 免安装互传文字、链接和大文件
+## Windows、Mac、iPhone、安卓免安装互传
 
-[打开加密互传网页版](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=flow110) · [中文指南](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow110)
+[视频传电脑，链接传回手机 · 创作者实测邀请](docs/browser-transfer.md) · [20 个问题与操作步骤](https://fromsight.com/zh-guides?utm_source=github)
+
+[打开加密互传网页版](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=roundtrip) · [中文指南](https://fromsight.com/huchuan?utm_source=github&utm_campaign=roundtrip)
 
 在同一个加密对话里，把手机复制的商品链接发到电脑，再点消息旁的「复制」。送达后显示双勾，断开即清空网页对话。
 
@@ -13,7 +15,7 @@
 
 ## 五张照片试一次双向互传
 
-[下载 Flow 1.1.0 中文版](https://fromsight.com/cn?utm_source=github&utm_campaign=flow110) · [iPhone 与安卓互传教程](https://fromsight.com/huchuan?utm_source=github&utm_campaign=flow110) · [本机图床 Skill](skills/fromsight-local-vault/SKILL.md)
+[下载 Flow 1.1.0 中文版](https://fromsight.com/cn?utm_source=github&utm_campaign=roundtrip) · [iPhone 与安卓互传教程](https://fromsight.com/huchuan?utm_source=github&utm_campaign=roundtrip) · [本机图床 Skill](skills/fromsight-local-vault/SKILL.md)
 
 先选三张包的照片，点「下一件商品」，再选两张鞋的照片。发到 Windows，复核分组，按两个 SKU 归档。用下方命令导出 WebP 副本，通过网页版把成品传回手机。iPhone 用 Safari 收发，免装应用。
 
