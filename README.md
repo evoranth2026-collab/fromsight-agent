@@ -7,6 +7,8 @@ Resize product photos, convert JPEG, PNG and WebP files locally, or share tempor
 
 [Video out, link back · Creator demo invitation](docs/browser-transfer.md) · [20 practical answers](https://fromsight.com/guides?utm_source=github)
 
+[Today’s two-device test & compatibility reports](https://github.com/evoranth2026-collab/fromsight-agent/issues/1)
+
 [Try encrypted browser transfer](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=roundtrip) · [Transfer guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=roundtrip)
 
 Paste a product link in the encrypted chat and copy it on your other device. Two ticks indicate delivery. The chat clears when the session disconnects.
