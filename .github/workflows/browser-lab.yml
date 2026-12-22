@@ -1,0 +1,59 @@
+name: Browser compatibility field notes
+on:
+  schedule:
+    - cron: '37 0,10 * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/browser-lab.yml']
+permissions:
+  issues: write
+concurrency:
+  group: browser-lab
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'evoranth2026-collab/fromsight-agent' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh the single compatibility thread
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          const base = 'https://fromsight.com'
+          const date = new Date(Date.now()+8*3600000).toISOString().slice(0,10)
+          const repo = 'evoranth2026-collab/fromsight-agent'
+          const api = 'https://api.github.com/repos/'+repo+'/issues/1'
+          const marker = '<!-- fromsight-lab:v1 -->'
+          const headers = {Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json'}
+          async function request(url, opts={}) {
+            const res = await fetch(url, {...opts, redirect:'error', signal:AbortSignal.timeout(15000)})
+            if (!res.ok) throw Error('HTTP '+res.status)
+            return res
+          }
+          async function section(zh) {
+            const url = base+(zh?'/zh-today':'/today')+'?date='+date
+            const page = await (await request(url)).text()
+            const article = page.split('data-edition="'+date+'-daily">')[1]?.split('</article>')[0]
+            if(!article) throw Error('No verified daily edition')
+            const plain = x => {
+              if(!x || x.length>450 || /[<>@\[\]\\`\r\n]|https?:|www\./i.test(x)) throw Error('Unexpected format')
+              return x.replaceAll('&amp;', '&').replaceAll('&quot;', '"')
+            }
+            const title=plain(article.match(/<h2>([^<]+)<\/h2>/)?.[1])
+            const tip=plain(article.match(/<p><b>02　<\/b>([^<]+)<\/p>/)?.[1])
+            return '### '+title+'\n\n'+tip+'\n\n['+(zh?'两端打开互传':'Open on both devices')+']('+base+'/drop?lang='+(zh?'zh':'en')+'&utm_source=github&utm_campaign=lab) · ['+(zh?'完整步骤':'Steps')+']('+url+'#daily)'
+          }
+          const get = async()=> (await request(api,{headers})).json()
+          const current = await get()
+          if (current.user.login!=='evoranth2026-collab'||current.state!=='open'||!current.body.startsWith(marker+'\n')||!current.body.includes('\n---\n')) throw Error('Maintainer changed or closed thread')
+          const sectionText = await Promise.all([section(false),section(true)])
+          const body = [marker+'\n**FromSight browser transfer lab** · '+date,...sectionText].join('\n\n')+'\n\n'+current.body.slice(current.body.indexOf('\n---\n')+1)
+          if(body!==current.body) {
+            if((await get()).updated_at!==current.updated_at) throw Error('Concurrent edit')
+            await request(api,{method:'PATCH',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({body})})
+          }
+          if((await get()).body!==body) throw Error('Readback failed')
+          console.log('Verified bilingual lab',date)
+          NODE
