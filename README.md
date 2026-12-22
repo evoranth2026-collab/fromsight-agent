@@ -3,9 +3,11 @@
 
 Resize product photos, convert JPEG, PNG and WebP files locally, or share temporary review links from scripts and AI agents. This independent MIT toolkit accompanies [FromSight Flow](https://fromsight.com/transfer), which transfers photos both ways between Windows and phones (Android or iPhone using a browser QR code) and helps group seller photos by item. The desktop and mobile applications are separate.
 
-## Send text and files between a phone, PC and Mac without installing an app
+## Send files between Windows, Mac, iPhone and Android without an app
 
-[Try encrypted browser transfer](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=flow110) · [Transfer guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow110)
+[Video out, link back · Creator demo invitation](docs/browser-transfer.md) · [20 practical answers](https://fromsight.com/guides?utm_source=github)
+
+[Try encrypted browser transfer](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=roundtrip) · [Transfer guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=roundtrip)
 
 Paste a product link in the encrypted chat and copy it on your other device. Two ticks indicate delivery. The chat clears when the session disconnects.
 
@@ -15,7 +17,7 @@ Interrupted? Reconnect in the same browsers and reselect the original files. Res
 
 ## Phone → PC → phone
 
-[Get Flow 1.1.0 for Windows and Android](https://fromsight.com/start?utm_source=github&utm_campaign=flow110) · [iPhone QR guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=flow110) · [Local Vault skill](skills/fromsight-local-vault/SKILL.md)
+[Get Flow 1.1.0 for Windows and Android](https://fromsight.com/start?utm_source=github&utm_campaign=roundtrip) · [iPhone QR guide](https://fromsight.com/transfer?utm_source=github&utm_campaign=roundtrip) · [Local Vault skill](skills/fromsight-local-vault/SKILL.md)
 
 Try five sample shots. Pick three photos of a bag, tap **Next Item**, then pick two photos of shoes. Check the boundaries on Windows and archive as BAG-101 and SHOE-102. Make a WebP copy with the command below. Use the browser transfer link above to get it back onto your phone. iPhone uses Safari in both directions without an app.
 
