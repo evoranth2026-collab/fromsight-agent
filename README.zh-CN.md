@@ -5,6 +5,8 @@
 
 [视频传电脑，链接传回手机 · 创作者实测邀请](docs/browser-transfer.md) · [20 个问题与操作步骤](https://fromsight.com/zh-guides?utm_source=github)
 
+[今日双屏实测与兼容性反馈](https://github.com/evoranth2026-collab/fromsight-agent/issues/1)
+
 [打开加密互传网页版](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=roundtrip) · [中文指南](https://fromsight.com/huchuan?utm_source=github&utm_campaign=roundtrip)
 
 在同一个加密对话里，把手机复制的商品链接发到电脑，再点消息旁的「复制」。送达后显示双勾，断开即清空网页对话。
