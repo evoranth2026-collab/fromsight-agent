@@ -24,6 +24,8 @@ Node 22.12+。只传文件名。单批 100 张，单张 24 MP / 32 MiB，合计 
 
 ## Windows、Mac、iPhone、安卓免安装互传
 
+[回传修图前识别改名副本 · 实测示例](docs/photo-copy.md)
+
 [视频传电脑，链接传回手机 · 创作者实测邀请](docs/browser-transfer.md) · [20 个问题与操作步骤](https://fromsight.com/zh-guides?utm_source=github)
 
 [今日双屏实测与兼容性反馈](https://github.com/evoranth2026-collab/fromsight-agent/issues/1)
