@@ -26,6 +26,8 @@ Resize product photos, convert JPEG, PNG and WebP files locally, or share tempor
 
 ## Send files between Windows, Mac, iPhone and Android without an app
 
+[Phone proofs for mixed portrait and landscape shots](docs/phone-proofs.md)
+
 [Check renamed photos before resending · tested example](docs/photo-copy.md)
 
 [Video out, link back · Creator demo invitation](docs/browser-transfer.md) · [20 practical answers](https://fromsight.com/guides?utm_source=github)
