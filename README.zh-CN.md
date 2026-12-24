@@ -24,6 +24,8 @@ Node 22.12+。只传文件名。单批 100 张，单张 24 MP / 32 MiB，合计 
 
 ## Windows、Mac、iPhone、安卓免安装互传
 
+[安卓已下载，相册却找不到照片？重传前先查这四种情况](docs/android-gallery.md)
+
 [横竖商品图混排，怎样做手机选片预览](docs/phone-proofs.md)
 
 [回传修图前识别改名副本 · 实测示例](docs/photo-copy.md)
