@@ -24,6 +24,8 @@ Node 22.12+。只传文件名。单批 100 张，单张 24 MP / 32 MiB，合计 
 
 ## Windows、Mac、iPhone、安卓免安装互传
 
+[竖拍商品照上传后横倒怎么办？用一张 JPEG 检查方向](docs/upright-copy.md)
+
 [安卓已下载，相册却找不到照片？重传前先查这四种情况](docs/android-gallery.md)
 
 [横竖商品图混排，怎样做手机选片预览](docs/phone-proofs.md)
