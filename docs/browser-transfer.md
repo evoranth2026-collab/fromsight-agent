@@ -7,6 +7,12 @@
 3. Send a short, non-sensitive clip first. Accept it on Windows, check Downloads or your chosen folder and play the clip. Keep both tabs open.
 4. Send a link back in the same conversation and copy it on the phone. To try a photo workflow, resize a copy with the [Agent CLI](../README.md) and return the smaller file.
 
+## Send a PDF from Windows to Android over Wi-Fi without installing an app
+
+1. Open the [transfer page](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=windows_android_pdf) on both devices on the same trusted Wi-Fi. Pair them and compare the numbers on both screens.
+2. On Windows, drag one small PDF onto the page. On Android, check the filename and tap **Accept ↓**. Keep both tabs open.
+3. With browser downloads, FromSight requests a download for a single file. If the browser blocks it, tap the filename below the status message. In Chrome on Android, open [More → Downloads](https://support.google.com/chrome/answer/95759?co=GENIE.Platform%3DAndroid&hl=en) and open the PDF to check the last page before clearing the transfer list.
+
 ## Switch devices or troubleshoot
 
 - [Windows and Android or iPhone](https://fromsight.com/guides-windows-phone) · [Mac and Windows or phones](https://fromsight.com/guides-mac-sharing)
@@ -32,6 +38,12 @@ We build FromSight. Want to test a real device pair for a tutorial? Try sending 
 [安卓或 iPhone 与 Windows](https://fromsight.com/zh-guides-windows-phone) · [Mac 跨端互传](https://fromsight.com/zh-guides-mac-sharing) · [代理与附近设备](https://fromsight.com/zh-guides-direct-connect#proxy) · [断点续传](https://fromsight.com/zh-guides-large-files#resume) · [手机之间传链接](https://fromsight.com/zh-guides-everyday)
 
 服务器交换连接信息，文件通过 WebRTC 加密直传。双方可自行开启 STUN 探测，服务商和对端可能看到代理之外的公网地址。配对码可以帮助找到设备，网络隔离仍可能阻止直连。下载与缓存能力取决于浏览器。
+
+## Windows 怎么通过 Wi-Fi 把 PDF 传到安卓，双方都免安装？
+
+1. 两端连同一可信 Wi-Fi，打开[互传页](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=windows_android_pdf)，配对后核对两边的数字。
+2. 在 Windows 上把一份小 PDF 拖到网页里。安卓端核对文件名，点 **接收 ↓**。两边保持页面打开。
+3. 使用浏览器下载时，单个文件会自动请求下载。如果浏览器拦截了下载，点状态提示下方的文件名。在安卓 Chrome 里打开[更多 → 下载内容](https://support.google.com/chrome/answer/95759?co=GENIE.Platform%3DAndroid&hl=zh-Hans)，打开 PDF 核对最后一页，再清空接收列表。
 
 ## 邀请创作者实测
 
