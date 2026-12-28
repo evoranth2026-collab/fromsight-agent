@@ -22,6 +22,15 @@ The service exchanges connection details. WebRTC encrypts the direct transfer. T
 
 ## Creator invitation
 
+### Can you keep two photos with the same filename?
+
+We’re the FromSight developers. For a Windows-to-iPhone tutorial, try this with two disposable images. No positive review is expected.
+
+1. Create two folders on Windows. Put a red image marked A in one and a blue image marked B in the other. Name both files `sample.png`. Keep the originals.
+2. [Pair both browsers](https://fromsight.com/drop?lang=en&utm_source=github&utm_campaign=same_name) on trusted Wi-Fi and compare the codes off camera. Send A, save it in an empty test folder on iPhone, then send B to the same folder. If prompted to replace A, cancel or keep both.
+3. Open each saved file in Files. Record the two final names, which letters you can see and whether a prompt appeared. If only one survived, retry with `A.png` and `B.png`. Report the browser and result without sharing screenshots of personal folders.
+
+
 We build FromSight. Want to test a real device pair for a tutorial? Try sending a clip one way and a link back. Include failures and browser versions. A positive review is never required. For demo help, use [feedback](https://fromsight.com/feedback) with “Creator demo”, a public channel URL and a reply address if you want us to respond. Hide live pairing codes and personal files when recording.
 
 ---
@@ -46,5 +55,14 @@ We build FromSight. Want to test a real device pair for a tutorial? Try sending 
 3. 使用浏览器下载时，单个文件会自动请求下载。如果浏览器拦截了下载，点状态提示下方的文件名。在安卓 Chrome 里打开[更多 → 下载内容](https://support.google.com/chrome/answer/95759?co=GENIE.Platform%3DAndroid&hl=zh-Hans)，打开 PDF 核对最后一页，再清空接收列表。
 
 ## 邀请创作者实测
+
+### 两张照片同名，手机上能留下两张吗？
+
+我们是 FromSight 开发团队。邀请做 Windows 与 iPhone 教程的创作者试一次同名保存，欢迎展示失败过程。
+
+1. 在 Windows 建两个文件夹，分别放一张红底 A 和一张蓝底 B 的测试图，都命名为 `sample.png`。保留原件。
+2. 两端连接同一可信 Wi-Fi，[打开互传页](https://fromsight.com/drop?lang=zh&utm_source=github&utm_campaign=same_name)，在镜头外核对配对数字。先发 A，存入 iPhone 上的空测试文件夹，再发 B 到同一目录。出现替换提示时取消或选保留两份。
+3. 在“文件”里逐张打开，记下最终文件名、能看到的字母和系统提示。如果只剩一张，改名为 `A.png` 和 `B.png` 再试。反馈时写明浏览器和结果，避免展示私人目录。
+
 
 我们是 FromSight 开发团队。欢迎用手里的两台设备录一次往返体验，遇到问题也请如实展示。需要演示支持可在[反馈页](https://fromsight.com/feedback)写“创作者体验”、公开频道链接和希望我们回复的邮箱。录制时请遮挡配对码及私人文件。
