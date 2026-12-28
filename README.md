@@ -26,6 +26,8 @@ Resize product photos, convert JPEG, PNG and WebP files locally, or share tempor
 
 ## Send files between Windows, Mac, iPhone and Android without an app
 
+[Check a product JPEG for GPS before sending it back to a phone](docs/gps-review.md)
+
 [Upright on the phone, sideways on the listing? Test one JPEG](docs/upright-copy.md)
 
 [Downloaded on Android but missing from Gallery? Check before resending](docs/android-gallery.md)
