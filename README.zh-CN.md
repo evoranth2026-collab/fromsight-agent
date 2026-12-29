@@ -24,6 +24,8 @@ Node 22.12+。只传文件名。单批 100 张，单张 24 MP / 32 MiB，合计 
 
 ## Windows、Mac、iPhone、安卓免安装互传
 
+[手机上白色标志看起来一片空白？用深色背景检查透明区](docs/white-logo.md)
+
 [手机收到照片，上传却不支持 WebP？回传一张 JPEG 副本](docs/webp-return.md)
 
 [安卓动态照片传到 Mac 后不动了，要重传吗？](docs/motion-photo.md)
