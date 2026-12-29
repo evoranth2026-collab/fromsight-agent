@@ -26,6 +26,8 @@ Resize product photos, convert JPEG, PNG and WebP files locally, or share tempor
 
 ## Send files between Windows, Mac, iPhone and Android without an app
 
+[Phone received the photo but the form rejects WebP? Send a JPEG copy](docs/webp-return.md)
+
 [Android Motion Photo looks still on Mac. Should I send it again?](docs/motion-photo.md)
 
 [Check a product JPEG for GPS before sending it back to a phone](docs/gps-review.md)
