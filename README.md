@@ -26,6 +26,8 @@ Resize product photos, convert JPEG, PNG and WebP files locally, or share tempor
 
 ## Send files between Windows, Mac, iPhone and Android without an app
 
+[Chart looks fuzzy on a phone? Compare PNG and JPEG grid lines](docs/chart-lines.md)
+
 [White logo looks blank on your phone? Check it against a dark background](docs/white-logo.md)
 
 [Phone received the photo but the form rejects WebP? Send a JPEG copy](docs/webp-return.md)
